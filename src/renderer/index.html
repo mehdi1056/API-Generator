@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>API Key Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">AIG</div>
+        <div class="brand-text">
+          <h1>API Key Generator</h1>
+          <p>Générez une clé API pour un modèle IA, façon OpenRouter</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="panel">
+        <h2 class="panel-title">1. Choisis un modèle IA</h2>
+        <div class="model-grid" id="modelGrid"></div>
+
+        <h2 class="panel-title">2. Durée de validité de la clé</h2>
+        <div class="expiry-row" id="expiryRow">
+          <button class="chip active" data-exp="never">Jamais</button>
+          <button class="chip" data-exp="1m">1 mois</button>
+          <button class="chip" data-exp="1y">1 an</button>
+          <button class="chip" data-exp="2y">2 ans</button>
+        </div>
+
+        <h2 class="panel-title">3. Nom de la clé (optionnel)</h2>
+        <input id="labelInput" class="text-input" type="text" placeholder="ex: Clé production, test mobile..." maxlength="60" />
+
+        <div class="generate-row">
+          <div class="selected-summary" id="selectedSummary">Aucun modèle sélectionné</div>
+          <button id="generateBtn" class="btn-primary" disabled>Générer la clé API</button>
+        </div>
+
+        <div id="resultBox" class="result-box hidden">
+          <div class="result-label">Clé API générée</div>
+          <div class="result-key">
+            <code id="resultKey"></code>
+            <button id="copyBtn" class="btn-secondary">Copier</button>
+          </div>
+          <div class="result-meta" id="resultMeta"></div>
+          <div class="result-warning">Copie cette clé maintenant — garde-la en lieu sûr.</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="history-head">
+          <h2 class="panel-title">Clés générées</h2>
+          <button id="clearBtn" class="btn-ghost">Tout effacer</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
